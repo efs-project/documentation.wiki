@@ -10,10 +10,10 @@ To quickly get up to speed on EFS, [take a look at the simple overview](./Overvi
 
 ## Key Features
 
-- Simple access to decentralized typed data stores
+- Simple access to decentralized typed data
 - Property graph architecture
-- Editions for sharing a unified namespace
-- Immutable but extensible via smart contract hooks
+- Editions for sharing a unified namespace amongst thousands of users
+- Immutable contracts but extensible via smart contract hooks
 - Built as a credibly neutral public good
 
 ## Contents
