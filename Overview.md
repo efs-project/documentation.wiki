@@ -41,7 +41,7 @@ graph TD;
 - Controls its property values and types
 - Has associated properties/files/data in the form of key-value pairs
 
-## Properties
+#### Properties
 - These are individual peices of data and files
 - Can be simple (name = "James") or complex (Whitepaper = bytes of PDF file)
 - Each property has an associated content-type/mime-type such as text/plain or application/pdf
@@ -64,5 +64,6 @@ graph TD;
 - Stored within folders, providing a clear organizational structure
 
 ## URI Scheme
-- EFS implements a URI scheme that enables users to reference data within the property graph easily
+- EFS implements a URI scheme that enables users to reference data within the property graph easily from the web
 - The URI format is designed to be intuitive and aligns with existing web standards, allowing other resources on the web to link directly to EFS data
+- URI: efs://chainId/path/subject:relationship.type?option=value&option=value#editon
