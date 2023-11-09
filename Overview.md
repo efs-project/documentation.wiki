@@ -16,7 +16,7 @@ EFS at its core is a hierarchical structure of folders and data implemented on t
 
 EFS utilizes a property graph model which allows for the storage of data in a graph structure with nodes representing entities, and edges representing the relationships between these entities. Each node and edge can have associated properties that store data in key-value pairs.
 
-```
+```mermaid
 graph TD;
     Root -->|contains| Folder1[EthFinance]
     Root((Root)) -->|contains| Tags[Tags]
