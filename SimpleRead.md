@@ -14,7 +14,7 @@ Missing:
 - Permissions
 
 ```
-lastName = efs.read("/james/", "properties", "lastName")
+lastName = efs.read("/james/", "files", "lastName")
 lastMessage = efs.read("/james/", "eas_messages", , 1, oldest) // Read one message, start at oldest
 comments = efs.read("/james/", "comments", , 10)
 
@@ -22,21 +22,50 @@ Graph functions:
 getEdges(arrayStuff)
 getProperty(name)
 
-/////
+///// Core API
 getEdges(node, type, arrayStuff) // See all nodes connected by a certain edge type
 getEdgeByIndex(node, type, index, value) // Find a specific node connected by a certain edge type
+readProperties(node) // gets data bytes, type, and edition etc
+readProperty(node, name) // just gets one property like the raw bytes of data
+whatEditionIsThisNode(node)
 
-Call EFS.resolve(efsParentId = 0 //rootDir, "/james/") and get efsId
-{
-    //resolver = (systemParam or $user or "EFSv1") edition of /efs.nameResolver which is contract implementing IEfsResolver
-    resolver = system._read(efsParentId, "props", "resolver")
-    propEfsId = resolver.resolve(efsId, "/james/") //system in charge of checking permissions
-    return efsId
-}
+
+=Implementing: efs.read("/james/", "properties", "lastName")
+=              efs.read(path, edgeType, ?)
+
+//constants for readability
+curFolder = 0 // root
+typeOfDirectory = 1234
+typeOfFiles = 5678
+indexTypeOfName = 9384
+
+folderName = parse out "james"
+jamesNode = getEdgeByIndex(0, typeOfDirectory, indexTypeOfName, folderName)
+
+fileNameToGet = func arg of "lastName"
+fileNode = getEdgeByIndex(jamesNode, typeOfFiles , indexTypeOfName, fileNameToGet)
+
+// for browser, get complex data
+propData = readProperties(fileNode)
+return { data: propData.data, dataType: propData.dataType, edition: propData.edition }
+// for contracts, just get raw bytes
+propData = readProperty(fileNode, "data")
+return propData
+
+
+
+
+
+
+
+
+
+// OLD below
+
 Call EFS.read(path, edgeType, params, editions)
 {
     subjectId = nameToEfsId(path, editions)
-    protoId = nameToEfsId(proto, editions)
+    edgeId = nameToEfsId(edgeType, editions)
 
     data = getNode(parentNode, edgeType, lookupValue, lookupType, lookupArgs)
 
