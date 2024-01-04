@@ -4,10 +4,10 @@ Lots of messy stuff here, be warned. Some pseudo-code proof of concepts to test 
 
 Pages:
 
-[APIs](./API.md)
+[APIs](./API)
 
-[EFS functions proof of concept](./EFS.md)
+[EFS functions proof of concept](./EFS)
 
-[Simple read proof of concept](./SimpleRead.md)
+[Simple read proof of concept](./SimpleRead)
 
-[Simple write proof of concept](./SimpleWrite.md)
+[Simple write proof of concept](./SimpleWrite)
