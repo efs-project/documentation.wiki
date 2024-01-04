@@ -22,3 +22,7 @@ EFS:
 For a philosophical introduction to EFS, [take a look at the high level overview](./Overview).
 
 For more technical information, [take a look at the architecture overview](./Architecture-Overview).
+
+## Messy Dev Stuff
+
+I'm using this wiki as a pseudo-code proof of concept. If you wish to view it then head to the [dev page](./Dev/Home.md). Be warned, it's crappy and embarassing and I hope you don't look at it until it's finished.
