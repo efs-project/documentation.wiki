@@ -1,23 +1,23 @@
-SimpleWrite
+Simple write proof of concept
 
 Write lastName property on /james/
 
-```
-Call EFS.resolve(efsId = 0 //rootDir, "/james/") and get efsId
-{
-	edition = EfsEdition
-	propEfsId = edition.resolve(efsId, "/james/")
-	return efsId
-}
+`Single value write: efs.write("/james/", "properties", "lastName", "Carnley")`
 
-Call EFS.write(efsId, "props", "set", [lastName = "Carnley"])
-{
-	edition = EfsEdition
-	propEfsId = edition.resolve(efsId, "lastName")
-	NodeStruct newData = {
-		data = "Carnley"
-		updated = now()
-	}
-	edition.set(propEfsId, newData)
+```
+efs.write(path, edgeType, propName, propValue) {
+    //constants for readability
+    curFolder = 0 // 0=root
+    directoryType = 1234
+    filesType = 5678
+    nameIndexType = 9384
+
+    folderName = parse out "james"
+    jamesNode = getNodeByIndex(curFolder, directoryType, nameIndexType, folderName)
+
+    fileNameToGet = func arg of "lastName"
+    fileNode = getNodeByIndex(jamesNode, filesType, nameIndexType, fileNameToGet)
+
+    writeProperty(fileNode, propName, propValue)
 }
 ```
