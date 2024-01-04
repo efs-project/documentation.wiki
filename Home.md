@@ -25,4 +25,4 @@ For more technical information, [take a look at the architecture overview](./Arc
 
 ## Messy Dev Stuff
 
-I'm using this wiki as a pseudo-code proof of concept. If you wish to view it then head to the [dev page](./Dev/Home.md). Be warned, it's crappy and embarassing and I hope you don't look at it until it's finished.
+I'm using this wiki as a pseudo-code proof of concept. If you wish to view it then head to the [dev page](./Dev/DevHome.md). Be warned, it's crappy and embarassing and I hope you don't look at it until it's finished.
